@@ -31,21 +31,6 @@ y con estos parámetros da **≈ 0,99 °/día**, prácticamente lo que necesita 
 
 **Qué ve el radar.** Un radar de apertura sintética mira de costado, no hacia abajo. Se cuenta una oportunidad de observación cuando el nadir pasa a entre 200 y 650 km de un punto.
 
-## ¿Y si la Tierra fuera una esfera perfecta?
-
-`comparacion_j2.py` simula 200 vueltas (~13,5 días) con y sin la perturbación J2, para ver qué aporta el achatamiento terrestre.
-
-**La cantidad de observaciones no cambia.** Los dos modelos dan 2,46 oportunidades por día en promedio, y la revisita por provincia difiere como mucho en 0,2 h. Cuántas veces se ve un lugar depende de la geometría de la órbita (altura, inclinación, ancho del barrido), no del achatamiento.
-
-**Lo que cambia es cuándo y dónde.**
-
-![Pasadas del último día con y sin J2](figuras/j2_trazas_ultimo_dia.png)
-
-- **Hora del pasaje.** Sin J2 el plano orbital queda fijo en el espacio mientras la Tierra avanza alrededor del Sol. La hora solar del pasaje se atrasa ~4 minutos por día (0,9856°/día ÷ 15°/h). En 13,5 días ya pasa **53 minutos antes**, y en tres meses pasaría al mediodía en lugar del amanecer y el atardecer. Para un satélite que necesita iluminación constante en sus paneles y temperatura estable, eso cambia todo el diseño. Para eso sirve la órbita heliosincrónica: aprovecha J2 a favor.
-- **Ubicación de las trazas.** J2 cambia el período nodal y hace girar el plano, así que las dos predicciones se separan **~50 km por vuelta**. A las 200 vueltas, el modelo sin J2 ubica al satélite a más de 10 000 km de donde realmente está. Ignorar el achatamiento no sirve para planificar adquisiciones ni siquiera a pocos días.
-
-![Hora del pasaje y separación de las trazas](figuras/j2_hora_y_separacion.png)
-
 ## Supuestos y límites
 
 - Los parámetros orbitales son aproximados y la fase inicial es arbitraria: el objetivo es la física y el patrón de revisita, no predecir pasadas reales. Para eso se usarían elementos orbitales (TLE) actualizados.
@@ -60,12 +45,6 @@ python orbitas.py
 ```
 
 Tarda menos de un minuto y regenera todas las figuras en `figuras/`.
-
-Para la comparación con y sin achatamiento terrestre:
-
-```bash
-python comparacion_j2.py
-```
 
 ## Datos
 
