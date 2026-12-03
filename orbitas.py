@@ -61,10 +61,15 @@ FONDO = "#0b1320"
 # ----------------------------------------------------------------------------
 # Propagación
 # ----------------------------------------------------------------------------
-def propagar(t, desfase, raan0=np.radians(-80.0)):
-    """Latitud y longitud (grados) del punto subsatelital para tiempos t [s]."""
-    u = desfase + U_DOT * t                 # argumento de latitud
-    raan = raan0 + RAAN_DOT * t             # nodo ascendente (deriva por J2)
+def propagar(t, desfase, raan0=np.radians(-80.0), j2=True):
+    """Latitud y longitud (grados) del punto subsatelital para tiempos t [s].
+
+    Con j2=False la Tierra se trata como una esfera perfecta (Kepler puro):
+    el plano orbital queda fijo en el espacio y u avanza con el movimiento medio n.
+    """
+    u_dot, raan_dot = (U_DOT, RAAN_DOT) if j2 else (N, 0.0)
+    u = desfase + u_dot * t                 # argumento de latitud
+    raan = raan0 + raan_dot * t             # nodo ascendente (deriva por J2)
     # Posición en el marco inercial (órbita circular)
     x = A * (np.cos(raan) * np.cos(u) - np.sin(raan) * np.sin(u) * np.cos(INCLINACION))
     y = A * (np.sin(raan) * np.cos(u) + np.cos(raan) * np.sin(u) * np.cos(INCLINACION))
